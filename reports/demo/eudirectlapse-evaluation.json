@@ -1,0 +1,196 @@
+{
+  "dataset": "CASdatasets::eudirectlapse",
+  "source_note": "One-year renewal-quote snapshot; calendar year is unknown and no temporal holdout is possible.",
+  "split": {
+    "method": "stratified_random",
+    "test_fraction": 0.25,
+    "seed": 42
+  },
+  "rows": 23060,
+  "excluded_features": [
+    "polholder_age",
+    "polholder_gender",
+    "polholder_job",
+    "vehicl_region"
+  ],
+  "target": "lapse",
+  "test_prevalence": 0.1280138768430182,
+  "feature_engineering": [
+    "premium_change_pct=(prem_final/prem_last)-1",
+    "premium_vs_market_pct=(prem_final/prem_market)-1",
+    "premium_vs_pure_pct=(prem_final/prem_pure)-1"
+  ],
+  "tuning": {
+    "method": "5-fold stratified CV on training split only",
+    "selection_metric": "average_precision"
+  },
+  "uncertainty_method": "1,000 stratified bootstrap resamples of the fixed holdout; intervals are conditional on each fitted model and split.",
+  "models": {
+    "prevalence_baseline": {
+      "roc_auc": 0.5,
+      "average_precision": 0.1280138768430182,
+      "brier_score": 0.1116263375513313,
+      "top_10_percent": {
+        "selected_count": 576,
+        "lapse_rate": 0.1280138768430182,
+        "recall": 0.09991326973113616,
+        "lift_over_prevalence": 1.0
+      }
+    },
+    "logistic_regression_reference": {
+      "roc_auc": 0.604508553539882,
+      "average_precision": 0.18222474475405126,
+      "brier_score": 0.11003762675721956,
+      "top_10_percent": {
+        "selected_count": 576,
+        "lapse_rate": 0.21875,
+        "recall": 0.17073170731707318,
+        "lift_over_prevalence": 1.7087991192411924
+      }
+    },
+    "random_forest_reference": {
+      "roc_auc": 0.6090226597511649,
+      "average_precision": 0.18527343924235823,
+      "brier_score": 0.1097108211729336,
+      "top_10_percent": {
+        "selected_count": 576,
+        "lapse_rate": 0.22916666666666666,
+        "recall": 0.17886178861788618,
+        "lift_over_prevalence": 1.7901705058717254
+      }
+    },
+    "logistic_regression_tuned": {
+      "roc_auc": 0.6030575812024284,
+      "average_precision": 0.181536694663445,
+      "brier_score": 0.11004756458420119,
+      "top_10_percent": {
+        "selected_count": 576,
+        "lapse_rate": 0.2152777777777778,
+        "recall": 0.16802168021680217,
+        "lift_over_prevalence": 1.6816753236976816
+      }
+    },
+    "random_forest_tuned": {
+      "roc_auc": 0.606209935184691,
+      "average_precision": 0.18251118362713836,
+      "brier_score": 0.10979377907398888,
+      "top_10_percent": {
+        "selected_count": 576,
+        "lapse_rate": 0.2170138888888889,
+        "recall": 0.16937669376693767,
+        "lift_over_prevalence": 1.6952372214694371
+      }
+    }
+  },
+  "interpretation_limit": "Predictive performance only; no causal intervention effect can be inferred.",
+  "selected_parameters": {
+    "logistic_regression_tuned": {
+      "model__C": 3.0
+    },
+    "random_forest_tuned": {
+      "model__max_depth": 10,
+      "model__max_features": "sqrt",
+      "model__min_samples_leaf": 50
+    }
+  },
+  "training_cv_average_precision": {
+    "logistic_regression_tuned": 0.18814719021300938,
+    "random_forest_tuned": 0.2001535545604764
+  },
+  "training_cv_average_precision_std": {
+    "logistic_regression_tuned": 0.011959544759236192,
+    "random_forest_tuned": 0.014830950388194823
+  },
+  "bootstrap_95_percent_intervals": {
+    "prevalence_baseline": {
+      "roc_auc": {
+        "lower_2_5_pct": 0.5,
+        "upper_97_5_pct": 0.5
+      },
+      "average_precision": {
+        "lower_2_5_pct": 0.1280138768430182,
+        "upper_97_5_pct": 0.1280138768430182
+      },
+      "brier_score": {
+        "lower_2_5_pct": 0.11162633755133128,
+        "upper_97_5_pct": 0.11162633755133128
+      },
+      "top_10_lift": {
+        "lower_2_5_pct": 1.0,
+        "upper_97_5_pct": 1.0
+      }
+    },
+    "logistic_regression_reference": {
+      "roc_auc": {
+        "lower_2_5_pct": 0.5823451060748921,
+        "upper_97_5_pct": 0.6264326094374929
+      },
+      "average_precision": {
+        "lower_2_5_pct": 0.16843461341023344,
+        "upper_97_5_pct": 0.20065591833208743
+      },
+      "brier_score": {
+        "lower_2_5_pct": 0.1091033093875162,
+        "upper_97_5_pct": 0.11098519280141972
+      },
+      "top_10_lift": {
+        "lower_2_5_pct": 1.451123061577838,
+        "upper_97_5_pct": 1.939351381361036
+      }
+    },
+    "random_forest_reference": {
+      "roc_auc": {
+        "lower_2_5_pct": 0.5868997858717399,
+        "upper_97_5_pct": 0.6320709294471103
+      },
+      "average_precision": {
+        "lower_2_5_pct": 0.1708558432632501,
+        "upper_97_5_pct": 0.20626673260109943
+      },
+      "brier_score": {
+        "lower_2_5_pct": 0.10893548480924213,
+        "upper_97_5_pct": 0.1104183252439667
+      },
+      "top_10_lift": {
+        "lower_2_5_pct": 1.5596182437518822,
+        "upper_97_5_pct": 2.0478465635350798
+      }
+    },
+    "logistic_regression_tuned": {
+      "roc_auc": {
+        "lower_2_5_pct": 0.5801416861144939,
+        "upper_97_5_pct": 0.6244202984102647
+      },
+      "average_precision": {
+        "lower_2_5_pct": 0.16727924522065263,
+        "upper_97_5_pct": 0.2012874263267916
+      },
+      "brier_score": {
+        "lower_2_5_pct": 0.10905062872490821,
+        "upper_97_5_pct": 0.11105344547321011
+      },
+      "top_10_lift": {
+        "lower_2_5_pct": 1.451123061577838,
+        "upper_97_5_pct": 1.9529132791327914
+      }
+    },
+    "random_forest_tuned": {
+      "roc_auc": {
+        "lower_2_5_pct": 0.5838035650845865,
+        "upper_97_5_pct": 0.6287937953479396
+      },
+      "average_precision": {
+        "lower_2_5_pct": 0.16819230664246523,
+        "upper_97_5_pct": 0.20240503740410332
+      },
+      "brier_score": {
+        "lower_2_5_pct": 0.10899261589316107,
+        "upper_97_5_pct": 0.1106042354840725
+      },
+      "top_10_lift": {
+        "lower_2_5_pct": 1.478246857121349,
+        "upper_97_5_pct": 1.953252326577085
+      }
+    }
+  }
+}

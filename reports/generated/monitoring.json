@@ -1,0 +1,86 @@
+{
+  "notice": "Monitoring comparisons are descriptive; they do not establish cause or trigger automatic retraining.",
+  "reference_rows": 4015,
+  "current_rows": 3925,
+  "missing_columns_in_current": [],
+  "new_columns_in_current": [],
+  "feature_comparison_count": 7,
+  "features": {
+    "claims_last_year": {
+      "type": "numeric",
+      "reference_missing_fraction": 0.0,
+      "current_missing_fraction": 0.0,
+      "missing_fraction_change": 0.0,
+      "psi": 0.0025000695954716457,
+      "psi_status": "low_change"
+    },
+    "missed_payments": {
+      "type": "numeric",
+      "reference_missing_fraction": 0.0,
+      "current_missing_fraction": 0.0,
+      "missing_fraction_change": 0.0,
+      "psi": 3.4515468688803083e-06,
+      "psi_status": "low_change"
+    },
+    "premium_change_pct": {
+      "type": "numeric",
+      "reference_missing_fraction": 0.0,
+      "current_missing_fraction": 0.0,
+      "missing_fraction_change": 0.0,
+      "psi": 0.008321528267388854,
+      "psi_status": "low_change"
+    },
+    "product_tier": {
+      "type": "categorical",
+      "reference_missing_fraction": 0.0,
+      "current_missing_fraction": 0.0,
+      "missing_fraction_change": 0.0,
+      "psi": 0.00024989512194624757,
+      "psi_status": "low_change"
+    },
+    "region": {
+      "type": "categorical",
+      "reference_missing_fraction": 0.0,
+      "current_missing_fraction": 0.0,
+      "missing_fraction_change": 0.0,
+      "psi": 0.0016159280598070018,
+      "psi_status": "low_change"
+    },
+    "service_contacts": {
+      "type": "numeric",
+      "reference_missing_fraction": 0.0,
+      "current_missing_fraction": 0.0,
+      "missing_fraction_change": 0.0,
+      "psi": 0.0005010659031986758,
+      "psi_status": "low_change"
+    },
+    "tenure_years": {
+      "type": "numeric",
+      "reference_missing_fraction": 0.0,
+      "current_missing_fraction": 0.0,
+      "missing_fraction_change": 0.0,
+      "psi": 0.004519208150360316,
+      "psi_status": "low_change"
+    }
+  },
+  "outcomes": {
+    "target": "not_renewed",
+    "reference_rate": 0.13673723536737237,
+    "current_rate": 0.14802547770700636,
+    "absolute_rate_change": 0.011288242339633991,
+    "current_metrics": {
+      "roc_auc": 0.606285360169317,
+      "average_precision": 0.20668259558378396,
+      "brier_score": 0.12435368221738188
+    }
+  },
+  "score_distribution": {
+    "reference_mean": 0.1472482486525523,
+    "current_mean": 0.14741814374565407,
+    "reference_std": 0.06771404809400826,
+    "current_std": 0.06569315430749025,
+    "psi": 0.004180884445978359,
+    "psi_status": "low_change"
+  },
+  "threshold_note": "Project review bands: PSI <0.10 low change; 0.10\u20130.25 review; >=0.25 large change. These are heuristics, not universal alert thresholds."
+}

@@ -1,0 +1,296 @@
+{
+  "dataset_kind": "eudirectlapse",
+  "input_file": "eudirectlapse-like.csv",
+  "rows": 12000,
+  "columns": 19,
+  "target": "lapse",
+  "missing_by_column": {
+    "lapse": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "polholder_age": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "polholder_BMCevol": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "polholder_diffdriver": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "polholder_gender": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "polholder_job": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "policy_age": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "policy_caruse": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "policy_nbcontract": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "prem_final": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "prem_freqperyear": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "prem_last": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "prem_market": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "prem_pure": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "vehicl_age": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "vehicl_agepurchase": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "vehicl_garage": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "vehicl_powerkw": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "vehicl_region": {
+      "count": 0,
+      "fraction": 0.0
+    }
+  },
+  "column_types": {
+    "lapse": "int64",
+    "polholder_age": "int64",
+    "polholder_BMCevol": "object",
+    "polholder_diffdriver": "object",
+    "polholder_gender": "object",
+    "polholder_job": "object",
+    "policy_age": "int64",
+    "policy_caruse": "object",
+    "policy_nbcontract": "int64",
+    "prem_final": "float64",
+    "prem_freqperyear": "int64",
+    "prem_last": "float64",
+    "prem_market": "float64",
+    "prem_pure": "float64",
+    "vehicl_age": "int64",
+    "vehicl_agepurchase": "int64",
+    "vehicl_garage": "object",
+    "vehicl_powerkw": "object",
+    "vehicl_region": "object"
+  },
+  "numeric_summary": {
+    "lapse": {
+      "count": 12000.0,
+      "mean": 0.10391666666666667,
+      "std": 0.305165125030723,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "max": 1.0
+    },
+    "polholder_age": {
+      "count": 12000.0,
+      "mean": 51.32625,
+      "std": 19.518300590531148,
+      "min": 18.0,
+      "25%": 34.0,
+      "50%": 51.0,
+      "75%": 68.0,
+      "max": 85.0
+    },
+    "policy_age": {
+      "count": 12000.0,
+      "mean": 12.458333333333334,
+      "std": 7.524503221782604,
+      "min": 0.0,
+      "25%": 6.0,
+      "50%": 12.0,
+      "75%": 19.0,
+      "max": 25.0
+    },
+    "policy_nbcontract": {
+      "count": 12000.0,
+      "mean": 1.4374166666666666,
+      "std": 0.7123615289780086,
+      "min": 1.0,
+      "25%": 1.0,
+      "50%": 1.0,
+      "75%": 2.0,
+      "max": 4.0
+    },
+    "prem_final": {
+      "count": 12000.0,
+      "mean": 361.851845,
+      "std": 161.56765200247781,
+      "min": 61.93,
+      "25%": 247.9025,
+      "50%": 329.63,
+      "75%": 441.2725,
+      "max": 1641.64
+    },
+    "prem_freqperyear": {
+      "count": 12000.0,
+      "mean": 2.9995,
+      "std": 3.469486445381058,
+      "min": 1.0,
+      "25%": 1.0,
+      "50%": 2.0,
+      "75%": 4.0,
+      "max": 12.0
+    },
+    "prem_last": {
+      "count": 12000.0,
+      "mean": 342.9742483333333,
+      "std": 150.74975127578423,
+      "min": 65.26,
+      "25%": 236.33,
+      "50%": 313.21500000000003,
+      "75%": 416.4525,
+      "max": 1493.2
+    },
+    "prem_market": {
+      "count": 12000.0,
+      "mean": 351.48809,
+      "std": 158.05301501573726,
+      "min": 58.38,
+      "25%": 239.445,
+      "50%": 319.28,
+      "75%": 427.24,
+      "max": 1723.25
+    },
+    "prem_pure": {
+      "count": 12000.0,
+      "mean": 240.76259333333334,
+      "std": 115.83803617167361,
+      "min": 80.0,
+      "25%": 158.8825,
+      "50%": 215.725,
+      "75%": 294.4975,
+      "max": 1178.76
+    },
+    "vehicl_age": {
+      "count": 12000.0,
+      "mean": 12.51275,
+      "std": 7.434644819994202,
+      "min": 0.0,
+      "25%": 6.0,
+      "50%": 13.0,
+      "75%": 19.0,
+      "max": 25.0
+    },
+    "vehicl_agepurchase": {
+      "count": 12000.0,
+      "mean": 6.448333333333333,
+      "std": 4.759557227758262,
+      "min": 0.0,
+      "25%": 2.0,
+      "50%": 6.0,
+      "75%": 10.0,
+      "max": 17.0
+    }
+  },
+  "categorical_summary": {
+    "polholder_BMCevol": {
+      "distinct_values": 3,
+      "top_values": {
+        "stable": 6976,
+        "down": 2618,
+        "up": 2406
+      }
+    },
+    "polholder_diffdriver": {
+      "distinct_values": 2,
+      "top_values": {
+        "same": 9350,
+        "different": 2650
+      }
+    },
+    "polholder_gender": {
+      "distinct_values": 2,
+      "top_values": {
+        "male": 6062,
+        "female": 5938
+      }
+    },
+    "polholder_job": {
+      "distinct_values": 2,
+      "top_values": {
+        "normal": 10573,
+        "medical": 1427
+      }
+    },
+    "policy_caruse": {
+      "distinct_values": 3,
+      "top_values": {
+        "private": 7888,
+        "commuting": 3402,
+        "commercial": 710
+      }
+    },
+    "vehicl_garage": {
+      "distinct_values": 3,
+      "top_values": {
+        "private": 5366,
+        "street": 3658,
+        "shared": 2976
+      }
+    },
+    "vehicl_powerkw": {
+      "distinct_values": 3,
+      "top_values": {
+        "medium": 5733,
+        "low": 4214,
+        "high": 2053
+      }
+    },
+    "vehicl_region": {
+      "distinct_values": 4,
+      "top_values": {
+        "region_a": 3055,
+        "region_b": 3033,
+        "region_d": 2968,
+        "region_c": 2944
+      }
+    }
+  },
+  "target_distribution": {
+    "0": {
+      "count": 10753,
+      "fraction": 0.8960833333333333
+    },
+    "1": {
+      "count": 1247,
+      "fraction": 0.10391666666666667
+    }
+  },
+  "calendar_coverage": {
+    "available": false,
+    "note": "No renewal calendar date is documented; policy duration is not calendar time."
+  }
+}
